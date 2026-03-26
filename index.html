@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Un Detalle para mi Niña Hermosa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-fondo-pre: #0a0a12;
+            --color-fondo-post: #fff5f8;
+            --color-elegante: #d90429;
+            --color-suave: #800f2f;
+            --color-acento-1: #ffb3c1;
+            --color-acento-2: #ff85a1;
+            --color-luz: rgba(255, 179, 193, 0.5);
+            --fuente-titulo: 'Dancing Script', cursive;
+            --fuente-texto: 'Quicksand', sans-serif;
+            --transicion-lenta: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--fuente-texto);
+            color: var(--color-suave);
+            background-color: var(--color-fondo-pre);
+            transition: background-color 3s ease;
+        }
+
+        body.amanecer {
+            background-color: var(--color-fondo-post);
+        }
+
+        #capa-carga {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            background-color: var(--color-fondo-pre);
+            transition: var(--transicion-lenta);
+        }
+
+        #capa-carga.desvanecido {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+
+        .texto-carga-intro {
+            font-family: var(--fuente-titulo);
+            font-size: 2.2rem;
+            color: var(--color-acento-1);
+            margin-bottom: 40px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 179, 193, 0.7);
+            animation: respirar 2.5s infinite;
+        }
+
+        @keyframes respirar {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.03); opacity: 1; }
+        }
+
+        #universo-narrativo {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .escena {
+            position: absolute;
+            width: 85%;
+            max-width: 450px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px) scale(0.96);
+            transition: var(--transicion-lenta);
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .escena.activa {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .escena.pasada {
+            opacity: 0;
+            transform: translateY(-30px) scale(1.04);
+        }
+
+        h1 {
+            font-family: var(--fuente-titulo);
+            font-size: 3.8rem;
+            color: var(--color-acento-1);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            transition: color 2s ease;
+        }
+
+        body.amanecer h1 {
+            color: var(--color-elegante);
+            text-shadow: 2px 2px 4px rgba(255, 77, 109, 0.2);
+        }
+
+        p {
+            font-size: 1.4rem;
+            font-weight: 400;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            color: #d1b3c4;
+            transition: color 2s ease;
+        }
+
+        body.amanecer p {
+            color: var(--color-suave);
+        }
+
+        .decoracion-linea {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--color-acento-1), transparent);
+            margin: 20px 0;
+        }
+
+        body.amanecer .decoracion-linea {
+            background: linear-gradient(to right, transparent, var(--color-elegante), transparent);
+        }
+
+        .contenedor-galeria {
+            margin-top: 30px;
+            perspective: 1000px;
+        }
+
+        .marco-foto {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.1);
+            border: 1px solid rgba(255, 255, 255, 1);
+            transform: rotateY(-5deg) rotateX(5deg);
+            transition: transform 0.8s ease;
+        }
+
+        .escena.activa .marco-foto {
+            transform: rotateY(0deg) rotateX(0deg);
+        }
+
+        .foto-interior {
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: #ffccd5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .foto-interior img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        .foto-vertical {
+            width: 70vw;
+            max-width: 300px;
+            height: 100vw;
+            max-height: 430px;
+        }
+
+        .foto-horizontal {
+            width: 80vw;
+            max-width: 350px;
+            height: 55vw;
+            max-height: 240px;
+        }
+
+        .marcador-imagen-texto {
+            font-size: 0.9rem;
+            color: #a26769;
+            z-index: 1;
+        }
+
+        .boton-flujo-final {
+            background: linear-gradient(45deg, #ff4d6d, #c9184a);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            border-radius: 40px;
+            font-family: var(--fuente-texto);
+            font-size: 1.3rem;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(201, 24, 74, 0.3);
+            margin-top: 40px;
+            cursor: pointer;
+            transition: var(--transicion-lenta);
+            outline: none;
+            animation: pulsoBoton 2s infinite;
+        }
+
+        @keyframes pulsoBoton {
+            0% { box-shadow: 0 0 0 0 rgba(201, 24, 74, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(201, 24, 74, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(201, 24, 74, 0); }
+        }
+
+        #escena-infinita-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at center, #300511 0%, #050404 100%);
+            z-index: 50;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 4s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #escena-infinita-canvas.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #lienzo-vortice {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .texto-final-eterno {
+            position: absolute;
+            bottom: 15vh;
+            color: #fff0f3;
+            font-family: var(--fuente-titulo);
+            font-size: 3.5rem;
+            text-align: center;
+            width: 100%;
+            text-shadow: 0 0 15px #ff4d6d;
+            z-index: 10;
+            opacity: 0;
+            animation: aparecerEterno 3s forwards 4s;
+        }
+
+        @keyframes aparecerEterno {
+            to { opacity: 1; }
+        }
+
+        .particula-css-fondo {
+            position: absolute;
+            background-color: var(--color-acento-1);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0;
+        }
+
+        @keyframes flotarNoche {
+            0% { transform: translateY(0vh) translateX(0); opacity: 0; }
+            20% { opacity: 0.5; }
+            80% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+        }
+
+        @media (max-width: 420px) {
+            h1 { font-size: 3.2rem; }
+            p { font-size: 1.2rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="audio-pre-galeria" src="sound_first.introduce.mp3" preload="auto"></audio>
+    <audio id="audio-vortice-final" src="sound_end.finally.mp3" preload="auto"></audio>
+
+    <div id="capa-carga">
+        <div class="texto-carga-intro">Preparando algo para ti...</div>
+        <button class="boton-flujo-final" id="activador-carga" style="margin-top: 0;">Despertar</button>
+    </div>
+
+    <div id="particulas-fondo"></div>
+
+    <div id="universo-narrativo">
+
+        <div class="escena" id="escena-1">
+            <h1>Buenos días mi niña hermosa...</h1>
+        </div>
+
+        <div class="escena" id="escena-2">
+            <h1>¿Cómo amaneció mi princesa el día de hoy?</h1>
+            <div class="decoracion-linea"></div>
+            <p>Espero que este pequeño detalle ilumine tu despertar...</p>
+        </div>
+
+        <div class="escena" id="escena-3">
+            <p>A veces, cuando el mundo duerme, me quedo pensando en la suerte que tengo...</p>
+            <p>En cómo una sola persona puede cambiar el color de todos mis días...</p>
+        </div>
+
+        <div class="escena" id="escena-4">
+            <p>Es curioso cómo la lógica del día a día se desvanece cuando estás cerca...</p>
+            <p>Y cómo todo se vuelve más suave, más bonito...</p>
+            <div class="decoracion-linea"></div>
+        </div>
+
+        <div class="escena" id="escena-5">
+            <p>Me encanta la forma en que el tiempo se detiene cuando nos perdemos en una conversación...</p>
+            <p>O cómo el silencio se vuelve perfecto cuando simplemente estamos juntos...</p>
+        </div>
+
+        <div class="escena" id="escena-6">
+            <h1>Eres la melodía de mi vida...</h1>
+            <p>Y quería capturar un pedacito de nuestra historia para ti...</p>
+        </div>
+
+        <div class="escena" id="escena-7">
+            <h1>Mi reina encantadora...</h1>
+            <div class="contenedor-galeria">
+                <div class="marco-foto rotate-1">
+                    <div class="foto-interior foto-vertical">
+                        <span class="marcador-imagen-texto">FOTO VERTICAL</span>
+                        <img src="image_vertical.jpg" alt="" onerror="this.style.display='none'">
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 15px">Tus mejores sonrisas son mi debilidad...</p>
+        </div>
+
+        <div class="escena" id="escena-8">
+            <div class="contenedor-galeria">
+                <div class="marco-foto rotate-2">
+                    <div class="foto-interior foto-horizontal">
+                        <span class="marcador-imagen-texto">FOTO HORIZONTAL</span>
+                        <img src="image_horizontal.jpg" alt="" onerror="this.style.display='none'">
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 15px">Y cada momento contigo es un tesoro que guardo...</p>
+        </div>
+
+        <div class="escena" id="escena-9">
+            <p>No hay código ni estructura que pueda medir lo que siento...</p>
+            <p>Pero sí puedo demostrarte que mi cariño por ti es más profundo que cualquier diseño...</p>
+        </div>
+
+        <div class="escena" id="escena-10">
+            <h1>Hay algo más, mi princesa...</h1>
+            <p>Algo que nunca se apaga, igual que mis pensamientos sobre ti...</p>
+            <button class="boton-flujo-final" id="btn-descubrir">Déjalo fluir</button>
+        </div>
+
+    </div>
+
+    <div id="escena-infinita-canvas">
+        <canvas id="lienzo-vortice"></canvas>
+        <div class="texto-final-eterno">Siempre estaré contigo, mi reina...</div>
+    </div>
+
+    <script>
+        const capaCarga = document.getElementById('capa-carga');
+        const activadorCarga = document.getElementById('activador-carga');
+        const contenedorNarrativo = document.getElementById('particulas-fondo');
+        const escenas = document.querySelectorAll('.escena');
+        const audioGaleria = document.getElementById('audio-pre-galeria');
+        const audioFinal = document.getElementById('audio-vortice-final');
+        const btnFinal = document.getElementById('btn-descubrir');
+        const escenaInfinita = document.getElementById('escena-infinita-canvas');
+        const lienzo = document.getElementById('lienzo-vortice');
+        const ctx = lienzo.getContext('2d');
+
+        let indiceEscena = 0;
+        let particulasNoche = [];
+        let particulasEternas = [];
+
+        activadorCarga.addEventListener('click', iniciarCargaRomantica);
+
+        function iniciarCargaRomantica() {
+            activadorCarga.style.pointerEvents = 'none';
+            activadorCarga.innerText = "Iniciando...";
+            
+            iniciarAudioSuave(audioGaleria);
+            
+            setTimeout(() => {
+                capaCarga.classList.add('desvanecido');
+                setTimeout(iniciarHistoriaFluida, 1500);
+            }, 1000);
+        }
+
+        function iniciarHistoriaFluida() {
+            ajustarLienzo();
+            window.addEventListener('resize', ajustarLienzo);
+            generarParticulasCSSNoche();
+            
+            mostrarEscenaActual();
+        }
+
+        function mostrarEscenaActual() {
+            if (indiceEscena < escenas.length) {
+                escenas[indiceEscena].classList.add('activa');
+                
+                let tiempoDeEspera = 5500;
+
+                if (indiceEscena === 0) {
+                    tiempoDeEspera = 4500;
+                } else if (indiceEscena === 1) {
+                    setTimeout(() => {
+                        document.body.classList.add('amanecer');
+                    }, 2000);
+                    tiempoDeEspera = 6500;
+                } else if (indiceEscena === 3) {
+                    tiempoDeEspera = 7000;
+                } else if (indiceEscena === 5) {
+                    tiempoDeEspera = 6000;
+                } else if (indiceEscena === 6 || indiceEscena === 7) {
+                    tiempoDeEspera = 8000;
+                } else if (indiceEscena === 9) {
+                    return; 
+                }
+
+                setTimeout(avanzarEscenaAutomatico, tiempoDeEspera);
+            }
+        }
+
+        function avanzarEscenaAutomatico() {
+            escenas[indiceEscena].classList.remove('activa');
+            escenas[indiceEscena].classList.add('pasada');
+            
+            indiceEscena++;
+            
+            setTimeout(mostrarEscenaActual, 1500);
+        }
+
+        function generarParticulasCSSNoche() {
+            for (let i = 0; i < 40; i++) {
+                const particula = document.createElement('div');
+                particula.classList.add('particula-css-fondo');
+                
+                const tamano = Math.random() * 5 + 1;
+                particula.style.width = `${tamano}px`;
+                particula.style.height = `${tamano}px`;
+                particula.style.left = `${Math.random() * 100}vw`;
+                particula.style.bottom = `-10px`;
+                particula.style.animation = `flotarNoche ${Math.random() * 10 + 5}s linear infinite`;
+                particula.style.animationDelay = `${Math.random() * 5}s`;
+                
+                contenedorNarrativo.appendChild(particula);
+                particulasNoche.push(particula);
+            }
+        }
+
+        function iniciarAudioSuave(audioElemento) {
+            audioElemento.volume = 0;
+            audioElemento.play().then(() => {
+                let vol = 0;
+                const intervalo = setInterval(() => {
+                    if (vol < 0.7) {
+                        vol += 0.05;
+                        audioElemento.volume = vol;
+                    } else {
+                        clearInterval(intervalo);
+                    }
+                }, 150);
+            }).catch(e => console.log("Audio no permitido aún"));
+        }
+
+        function pausarAudioSuave(audioElemento, callback) {
+            let vol = audioElemento.volume;
+            const intervalo = setInterval(() => {
+                if (vol > 0.1) {
+                    vol -= 0.05;
+                    audioElemento.volume = vol;
+                } else {
+                    clearInterval(intervalo);
+                    audioElemento.pause();
+                    if (callback) callback();
+                }
+            }, 100);
+        }
+
+        btnFinal.addEventListener('click', () => {
+            pausarAudioSuave(audioGaleria);
+            btnFinal.style.pointerEvents = 'none';
+            
+            escenas[indiceEscena].classList.remove('activa');
+            escenas[indiceEscena].classList.add('pasada');
+            
+            setTimeout(() => {
+                escenaInfinita.classList.add('visible');
+                particulasNoche.forEach(p => p.style.opacity = '0');
+                iniciarAudioSuave(audioFinal);
+                iniciarVorticeEterno();
+            }, 2000);
+        });
+
+        function ajustarLienzo() {
+            lienzo.width = window.innerWidth;
+            lienzo.height = window.innerHeight;
+        }
+
+        class ParticulaEterna {
+            constructor() {
+                this.reiniciar();
+            }
+
+            reiniciar() {
+                this.x = lienzo.width / 2;
+                this.y = lienzo.height / 2;
+                this.tamano = Math.random() * 2 + 0.5;
+                this.angulo = Math.random() * Math.PI * 2;
+                this.velocidad = Math.random() * 2 + 1;
+                this.distanciaMax = Math.max(lienzo.width, lienzo.height) * 0.6;
+                this.distanciaActual = 0;
+                this.opacidad = Math.random() * 0.5 + 0.5;
+                this.color = Math.random() > 0.5 ? '#ff4d6d' : '#fff0f3';
+            }
+
+            actualizar() {
+                this.distanciaActual += this.velocidad;
+                this.x = (lienzo.width / 2) + Math.cos(this.angulo) * this.distanciaActual;
+                this.y = (lienzo.height / 2) + Math.sin(this.angulo) * this.distanciaActual;
+
+                if (this.distanciaActual > this.distanciaMax) {
+                    this.reiniciar();
+                }
+
+                this.angulo += 0.005; 
+                this.opacidad -= 0.002;
+            }
+
+            dibujar() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.tamano, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = Math.max(0, this.opacidad);
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = '#ff4d6d';
+                ctx.fill();
+                ctx.globalAlpha = 1;
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        function iniciarVorticeEterno() {
+            ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+            for (let i = 0; i < 200; i++) {
+                particulasEternas.push(new ParticulaEterna());
+            }
+            animarVortice();
+        }
+
+        function animarVortice() {
+            ctx.fillStyle = 'rgba(5, 4, 4, 0.1)'; 
+            ctx.fillRect(0, 0, lienzo.width, lienzo.height);
+            
+            particulasEternas.forEach(particula => {
+                particula.actualizar();
+                particula.dibujar();
+            });
+            
+            requestAnimationFrame(animarVortice);
+        }
+
+    </script>
+</body>
+</html>
